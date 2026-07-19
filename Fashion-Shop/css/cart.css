@@ -1,0 +1,56 @@
+/* ==========================================================================
+   css/cart.css — cart page (grid rows, qty stepper, summary card, coupon)
+   ========================================================================== */
+
+.cart-page{padding:32px 0 60px}
+.cart-page h1{font-size:1.7rem;margin-bottom:24px}
+
+.cart-layout{display:grid;grid-template-columns:1fr 320px;gap:30px;align-items:start}
+@media (max-width:860px){.cart-layout{grid-template-columns:1fr}}
+
+.cart-items{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.cart-row{
+  display:grid;grid-template-columns:76px 1fr 120px 90px;gap:16px;align-items:center;
+  padding:16px;border-bottom:1px solid var(--border);
+}
+.cart-row:last-child{border-bottom:0}
+.cart-thumb{width:76px;height:76px;flex-shrink:0}
+.cart-thumb .p-icon{width:48%}
+.ci-name{font-weight:700;font-size:.92rem}
+.ci-name:hover{color:var(--primary)}
+.ci-meta{color:var(--text-mute);font-size:.8rem;margin-top:4px}
+.ci-price-mobile{display:none;font-weight:700;margin-top:6px}
+.ci-remove{background:none;border:0;color:var(--danger);font-size:.76rem;font-weight:700;margin-top:8px;padding:0}
+.ci-qty{display:flex;align-items:center;gap:10px;justify-content:center}
+.ci-qty button{
+  width:28px;height:28px;border-radius:50%;border:1px solid var(--border);background:var(--bg);color:var(--text);
+}
+.ci-price{font-weight:800;text-align:right}
+
+@media (max-width:620px){
+  .cart-row{grid-template-columns:60px 1fr;grid-template-areas:"thumb info" "thumb qty" "thumb price";row-gap:8px}
+  .cart-thumb{grid-area:thumb;width:60px;height:60px}
+  .cart-row-info{grid-area:info}
+  .ci-qty{grid-area:qty;justify-content:flex-start}
+  .ci-price{grid-area:price;text-align:left}
+  .ci-price-mobile{display:block}
+}
+
+.cart-summary{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:22px;position:sticky;top:calc(var(--nav-h) + 16px);
+}
+.cart-summary h3{font-size:1.05rem;margin-bottom:16px}
+.summary-row{display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:10px;color:var(--text-mute)}
+.summary-row.total-row{
+  color:var(--text);font-weight:800;font-size:1.1rem;border-top:1px solid var(--border);
+  padding-top:14px;margin-top:6px;
+}
+.coupon-box{display:flex;gap:8px;margin:16px 0 6px}
+.coupon-box input{
+  flex:1;border:1px solid var(--border);border-radius:8px;padding:9px 10px;background:var(--bg);
+  color:var(--text);font-family:inherit;font-size:.82rem;
+}
+.coupon-hint{font-size:.72rem;color:var(--text-mute);margin-bottom:14px}
+.continue-link{display:block;text-align:center;margin-top:14px;font-size:.82rem;font-weight:700;color:var(--text-mute)}
+.continue-link:hover{color:var(--primary)}

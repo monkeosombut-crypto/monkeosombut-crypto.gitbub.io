@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สินค้าทั้งหมด — Fashion Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/product.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <a href="index.html" class="logo">FASHION<span>SHOP</span></a>
+    <nav class="nav-links" id="mainNav">
+      <a href="index.html">หน้าแรก</a>
+      <a href="products.html">สินค้าทั้งหมด</a>
+      <a href="products.html?category=shirt">ເສື້ອ</a>
+      <a href="products.html?category=shoes">รองเท้า</a>
+      <a href="products.html?category=bag">กระเป๋า</a>
+      <a href="products.html?category=accessory">เครื่องประดับ</a>
+    </nav>
+    <form class="nav-search" id="navSearch">
+      <input type="text" id="searchInput" placeholder="ค้นหาสินค้า...">
+      <button type="submit">🔍</button>
+    </form>
+    <div class="nav-actions">
+      <button id="darkToggle" class="icon-btn" title="Dark mode">🌙</button>
+      <div id="authArea"></div>
+      <a href="cart.html" class="icon-btn cart-btn">🛒<span id="cartCount" class="cart-badge">0</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="container products-page">
+
+  <div class="ppage-head">
+    <h1 id="pageTitle">สินค้าทั้งหมด</h1>
+    <p id="resultCount" class="result-count"></p>
+  </div>
+
+  <div class="products-layout">
+    <aside class="filters">
+      <div class="filter-group">
+        <h4>หมวดหมู่</h4>
+        <div id="fCategory" class="filter-list"></div>
+      </div>
+      <div class="filter-group">
+        <h4>ราคา</h4>
+        <div class="price-inputs">
+          <input type="number" id="fMinPrice" placeholder="ต่ำสุด">
+          <span>—</span>
+          <input type="number" id="fMaxPrice" placeholder="สูงสุด">
+        </div>
+        <button class="btn outline sm block" id="applyPriceBtn" style="margin-top:8px">ใช้ตัวกรองราคา</button>
+      </div>
+      <div class="filter-group">
+        <h4>สี</h4>
+        <div id="fColor" class="swatch-list"></div>
+      </div>
+      <div class="filter-group">
+        <h4>ไซซ์</h4>
+        <div id="fSize" class="pill-list"></div>
+      </div>
+      <button class="btn dark sm block" id="clearFilters">ล้างตัวกรองทั้งหมด</button>
+    </aside>
+
+    <section class="results">
+      <div class="results-bar">
+        <span id="activeFilters" class="active-filters"></span>
+        <select id="sortSelect">
+          <option value="rec">แนะนำ</option>
+          <option value="priceAsc">ราคา: ต่ำ → สูง</option>
+          <option value="priceDesc">ราคา: สูง → ต่ำ</option>
+          <option value="rating">คะแนนสูงสุด</option>
+          <option value="new">มาใหม่</option>
+        </select>
+      </div>
+      <div class="grid" id="productGrid"></div>
+      <div class="empty-state" id="emptyState" style="display:none">
+        <div class="em-icon">🔎</div>
+        <p>ไม่พบสินค้าที่ตรงกับตัวกรองของคุณ</p>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col"><h4>FASHION SHOP</h4><p>มินิมอล เรียบง่าย ใส่ได้ทุกวัน</p></div>
+    <div class="footer-col"><h4>ช่วยเหลือ</h4><a href="#">การจัดส่ง</a><a href="#">การคืนสินค้า</a><a href="#">ติดต่อเรา</a></div>
+    <div class="footer-col"><h4>บัญชี</h4><a href="login.html">เข้าสู่ระบบ</a><a href="register.html">สมัครสมาชิก</a><a href="admin.html">Admin</a></div>
+    <div class="footer-col">
+      <h4>Newsletter</h4>
+      <form onsubmit="event.preventDefault();toast('สมัครรับข่าวสารสำเร็จ ✓');this.reset()">
+        <input type="email" placeholder="อีเมลของคุณ" required>
+        <button>สมัคร</button>
+      </form>
+    </div>
+  </div>
+  <p class="footer-bottom">© <span id="year"></span> Fashion Shop. All rights reserved.</p>
+</footer>
+
+<script src="data/products.js"></script>
+<script src="js/app.js"></script>
+<script src="js/product.js"></script>
+</body>
+</html>

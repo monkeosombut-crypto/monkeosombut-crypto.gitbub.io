@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ใบเสร็จรับเงิน — Fashion Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/receipt.css">
+</head>
+<body>
+
+<header class="navbar no-print">
+  <div class="nav-inner">
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <a href="index.html" class="logo">FASHION<span>SHOP</span></a>
+    <nav class="nav-links" id="mainNav">
+      <a href="index.html">หน้าแรก</a>
+      <a href="products.html">สินค้าทั้งหมด</a>
+    </nav>
+    <form class="nav-search" id="navSearch">
+      <input type="text" id="searchInput" placeholder="ค้นหาสินค้า...">
+      <button type="submit">🔍</button>
+    </form>
+    <div class="nav-actions">
+      <button id="darkToggle" class="icon-btn" title="Dark mode">🌙</button>
+      <div id="authArea"></div>
+      <a href="cart.html" class="icon-btn cart-btn">🛒<span id="cartCount" class="cart-badge">0</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="container receipt-page">
+  <div id="receiptWrap"></div>
+</main>
+
+<footer class="site-footer no-print">
+  <p class="footer-bottom">© <span id="year"></span> Fashion Shop. All rights reserved.</p>
+</footer>
+
+<script src="data/products.js"></script>
+<script src="js/app.js"></script>
+<script src="js/receipt.js"></script>
+</body>
+</html>

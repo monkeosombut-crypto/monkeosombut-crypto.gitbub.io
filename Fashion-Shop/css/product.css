@@ -1,0 +1,94 @@
+/* ==========================================================================
+   css/product.css — products listing filters + product detail page
+   ========================================================================== */
+
+.products-page{padding-top:32px;padding-bottom:60px}
+.ppage-head{margin-bottom:24px}
+.ppage-head h1{font-size:1.7rem}
+.result-count{color:var(--text-mute);font-size:.85rem;margin-top:4px}
+
+.products-layout{display:grid;grid-template-columns:230px 1fr;gap:30px;align-items:start}
+@media (max-width:860px){.products-layout{grid-template-columns:1fr}}
+
+.filters{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px;display:flex;flex-direction:column;gap:20px;position:sticky;top:calc(var(--nav-h) + 16px);
+}
+.filter-group h4{font-size:.82rem;margin-bottom:10px}
+.filter-list{display:flex;flex-direction:column;gap:8px}
+.filter-check{display:flex;align-items:center;gap:8px;font-size:.85rem;cursor:pointer}
+.filter-check input{accent-color:var(--primary)}
+.price-inputs{display:flex;align-items:center;gap:8px}
+.price-inputs input{
+  width:0;flex:1;border:1px solid var(--border);border-radius:8px;padding:8px 10px;
+  background:var(--bg);color:var(--text);font-family:inherit;font-size:.82rem;
+}
+
+.swatch-list{display:flex;flex-wrap:wrap;gap:8px}
+.f-swatch{
+  width:24px;height:24px;border-radius:50%;cursor:pointer;
+  border:2px solid var(--card);outline:1px solid var(--border);
+}
+.f-swatch.active{outline:2px solid var(--primary)}
+
+.pill-list{display:flex;flex-wrap:wrap;gap:7px}
+.f-pill{
+  border:1px solid var(--border);padding:6px 12px;border-radius:999px;font-size:.78rem;
+  font-weight:700;cursor:pointer;color:var(--text);background:var(--bg);
+}
+.f-pill.active{background:var(--primary);border-color:var(--primary);color:#fff}
+
+.results-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px;flex-wrap:wrap}
+.active-filters{font-size:.8rem;color:var(--text-mute)}
+#sortSelect{
+  border:1px solid var(--border);border-radius:8px;padding:9px 12px;background:var(--card);
+  color:var(--text);font-family:inherit;font-size:.82rem;
+}
+
+/* ---------- Breadcrumb ---------- */
+.breadcrumb{padding:20px 0 0;font-size:.8rem;color:var(--text-mute)}
+.breadcrumb a:hover{color:var(--primary)}
+
+/* ---------- Product detail ---------- */
+.pd-wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;padding:24px 0 50px}
+@media (max-width:860px){.pd-wrap{grid-template-columns:1fr;gap:26px}}
+
+.pd-gallery{display:flex;flex-direction:column;gap:14px}
+.pd-main .p-thumb, .pd-main{aspect-ratio:1/1}
+.pd-main .p-icon{width:40%}
+.pd-thumbs{display:flex;gap:10px}
+.thumb-sm{width:76px;height:76px;flex-shrink:0;cursor:pointer;opacity:.65}
+.thumb-sm.selected{opacity:1;outline:2px solid var(--primary)}
+.thumb-sm .p-icon{width:44%}
+
+.pd-info .category{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--primary);font-weight:800;margin-bottom:8px}
+.pd-info h1{font-size:1.7rem;line-height:1.25}
+.pd-name-th{color:var(--text-mute);font-size:.95rem;margin-top:4px}
+.pd-info .stars{margin-top:12px}
+.pd-price-row{display:flex;align-items:baseline;gap:10px;margin-top:16px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.pd-price{font-size:1.6rem;font-weight:800}
+.pd-option{margin-top:18px}
+.field-label{font-size:.8rem;font-weight:700;color:var(--text-mute);margin-bottom:8px}
+.field-label b{color:var(--text)}
+
+.qty-control{display:flex;align-items:center;gap:14px}
+.qty-control button{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--border);
+  background:var(--card);font-size:1.1rem;color:var(--text);
+}
+.qty-control button:hover{border-color:var(--primary);color:var(--primary)}
+.stock-note{font-size:.76rem;color:var(--text-mute);margin-left:6px}
+
+.pd-actions{display:flex;gap:12px;margin-top:26px}
+
+.pd-tabs{margin-top:34px}
+.pd-tab-head{display:flex;gap:6px;border-bottom:1px solid var(--border)}
+.tab-btn{
+  background:none;border:0;padding:12px 4px;margin-right:20px;font-weight:700;font-size:.85rem;
+  color:var(--text-mute);border-bottom:2px solid transparent;
+}
+.tab-btn.active{color:var(--primary);border-color:var(--primary)}
+.tab-panel{display:none;padding:16px 0;color:var(--text-mute);font-size:.88rem;line-height:1.7}
+.tab-panel.active{display:block}
+
+.related{padding-bottom:60px}
